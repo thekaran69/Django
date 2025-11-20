@@ -1,0 +1,27 @@
+{% extends 'listings/base.html' %}
+
+{% block content %}
+  <h2>{{ category|title }} Listings</h2>
+  <div class="listings-grid">
+    {% for listing in page_obj.object_list %}
+      <article class="listing-card">
+        <a href="{% url 'listings:listing_detail' listing.pk %}">
+          <img src="{{ listing.first_image_url }}" alt="{{ listing.title }}" class="thumb" />
+          <div class="listing-info">
+            <h3>{{ listing.title }}</h3>
+            <div class="meta">{{ listing.city }} — ₹{{ listing.price }}</div>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+  </div>
+{% endblock %}

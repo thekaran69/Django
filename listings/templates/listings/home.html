@@ -1,0 +1,57 @@
+{% extends 'listings/base.html' %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>Find your next home</h2>
+      <p>Search thousands of properties across cities — for sale and rent.</p>
+    </div>
+  </section>
+
+  <section class="featured">
+    <h2>Featured Listings</h2>
+    <div class="grid">
+      {% for listing in featured %}
+        <article class="card">
+          <a href="{% url 'listings:listing_detail' listing.pk %}">
+            <img class="card-image" alt="{{ listing.title }}" src="{{ listing.first_image_url }}" />
+            <div class="card-body">
+              <h3>{{ listing.title }}</h3>
+              <div class="meta">{{ listing.city }} — ₹{{ listing.price }}</div>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="latest">
+    <h2>Latest Listings</h2>
+    <div class="listings-grid">
+      {% for listing in page_obj.object_list %}
+        <article class="listing-card">
+          <a href="{% url 'listings:listing_detail' listing.pk %}">
+            <img src="{{ listing.first_image_url }}" alt="{{ listing.title }}" class="thumb" />
+            <div class="listing-info">
+              <h3>{{ listing.title }}</h3>
+              <div class="meta">{{ listing.city }} — ₹{{ listing.price }}</div>
+              <p>{{ listing.description|truncatechars:120 }}</p>
+            </div>
+          </a>
+        </article>
+      {% empty %}
+        <p>No listings yet.</p>
+      {% endfor %}
+    </div>
+
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

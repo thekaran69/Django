@@ -1,0 +1,27 @@
+{% extends 'listings/base.html' %}
+
+{% block content %}
+  <article class="listing-detail">
+    <div class="detail-grid">
+      <div class="detail-image">
+          {% if listing.images.all %}
+            <img src="{{ listing.images.first.url }}" alt="{{ listing.title }}" />
+          {% else %}
+            <img src="{{ listing.first_image_url }}" alt="{{ listing.title }}" />
+          {% endif %}
+        </div>
+        <div class="detail-info">
+        <h2>{{ listing.title }}</h2>
+        <div class="meta">{{ listing.city }} — ₹{{ listing.price }}</div>
+        <p>{{ listing.description }}</p>
+        <ul>
+          <li><strong>Bedrooms:</strong> {{ listing.bedrooms }}</li>
+          <li><strong>Bathrooms:</strong> {{ listing.bathrooms }}</li>
+          <li><strong>Area:</strong> {{ listing.area_sqft }} sqft</li>
+          <li><strong>Address:</strong> {{ listing.address }}</li>
+        </ul>
+        <a class="back-link" href="/">← Back to listings</a>
+      </div>
+    </div>
+  </article>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RealEstate Clone</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'listings/style.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <h1><a href="/">Real99</a></h1>
+          <p class="tag">Find homes, flats, and apartments</p>
+        </div>
+        <nav class="top-nav">
+          <a href="/">Home</a>
+          <a href="{% url 'listings:buy' %}">Buy</a>
+          <a href="{% url 'listings:rent' %}">Rent</a>
+          <a href="{% url 'listings:plots' %}">Plots</a>
+          <a href="/admin/">Admin</a>
+        </nav>
+      </div>
+      <div class="search-bar container">
+        <form action="{% url 'listings:search' %}" method="get" class="search-form">
+          <input name="city" placeholder="Search city or locality..." value="{{ request.GET.city }}" />
+          <input name="min_price" placeholder="Min price" value="{{ request.GET.min_price }}" />
+          <input name="max_price" placeholder="Max price" value="{{ request.GET.max_price }}" />
+          <button type="submit">Search</button>
+        </form>
+        <div class="header-photo">
+          <img src="/static/listings/images/header_placeholder.avif" alt="header photo" />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <strong>Real99</strong>
+          <p>Demo site for property listings. Not for production.</p>
+        </div>
+        <div class="footer-col">
+          <strong>Contact</strong>
+          <p>demo@example.com</p>
+        </div>
+        <div class="footer-col">
+          <strong>Resources</strong>
+          <p><a href="/admin/">Admin</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
